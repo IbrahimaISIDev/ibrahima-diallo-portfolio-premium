@@ -50,6 +50,12 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // next dev ne génère pas de fichier AGENTS.md d'instructions pour agents IA à la racine
   agentRules: false,
+  experimental: {
+    // Depuis Next 16.5, ce mécanisme écrit aussi dans AGENTS.md (rappels de mise à jour pour
+    // agents IA) et bloque build et dev en local sur une version vulnérable. La veille de
+    // sécurité passe par l'audit de la CI (niveau « moderate ») et Dependabot.
+    agentUpgrade: false,
+  },
   // Français à la racine, anglais sous /en : les URL françaises sont servies par app/[lang]
   // avec lang = "fr". En afterFiles, les fichiers statiques (images, CV, robots.txt…) passent
   // avant ; l'API et les icônes (non traduites) sont exclues. Les images de partage

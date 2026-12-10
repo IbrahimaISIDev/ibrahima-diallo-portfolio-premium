@@ -61,4 +61,4 @@ jobs:
           retention-days: 7
 
       - name: Audit des dépendances de production
-        run: npm audit --omit=dev --audit-level=high
+        run: npm audit --omit=dev --audit-level=moderate
