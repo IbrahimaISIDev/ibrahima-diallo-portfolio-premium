@@ -55,6 +55,64 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Dimbli – Budget & Tontines",
+    slug: "dimbli",
+    description:
+      "Application mobile de gestion financière pensée pour le Sénégal : budget du jour, tontines, prêts entre proches et lecture des factures par IA, sans que les chiffres quittent le téléphone.",
+    image: "/images/projects/dimbli.webp",
+    gallery: [
+      {
+        src: "/images/projects/dimbli-tontine.webp",
+        alt: "Écran de tontine : 8 membres, 25 000 CFA par mois, ordre de passage et tour en cours",
+      },
+      {
+        src: "/images/projects/dimbli-budget.webp",
+        alt: "Écran de budget : revenus et dépenses du mois, répartition par catégorie et alerte de hausse",
+      },
+      {
+        src: "/images/projects/dimbli-facture.webp",
+        alt: "Lecture d'une facture : marchand, montant, date et catégorie remplis à partir d'une photo",
+      },
+    ],
+    tags: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Deno",
+      "OpenAI API",
+      "Brevo",
+      "GitHub Actions",
+      "EAS",
+    ],
+    category: "FinTech",
+    liveUrl: "https://play.google.com/store/apps/details?id=com.dimbili.app",
+    liveLabel: "Voir sur Google Play",
+    impact:
+      "Développeur mobile full-stack : application bilingue (français/anglais) publiée sur Google Play par Nixacom Corporation",
+    status: "Live",
+    features: [
+      "Budget du jour adapté au type de revenu : salarié, commerçant ou étudiant, avec Wave, Orange Money et les espèces",
+      "Tontines : membres choisis dans les contacts, ordre de passage, cotisations et invitations par WhatsApp ou SMS",
+      "Prêts entre proches avec rappels courtois",
+      "Factures lues à partir d'une photo : montant, marchand et catégorie remplis par OCR sur le téléphone, ou par IA si l'utilisateur l'active",
+      "Objectifs d'épargne liés au calendrier sénégalais (Tabaski, Korité, rentrée), calculé jusqu'en 2040",
+      "Invitations avec lien personnalisé et compteur de proches qui ont rejoint l'app",
+    ],
+    architecture: [
+      "Application React Native et Expo en TypeScript, buildée et publiée avec EAS",
+      "Architecture local-first : les données financières restent sur le téléphone, aucune n'est envoyée à un serveur",
+      "Backend Supabase : 5 Edge Functions Deno et PostgreSQL protégé par Row Level Security",
+      "Intégration continue GitHub Actions : 171 tests automatisés et audit des dépendances à chaque modification",
+    ],
+    challenges: [
+      "Confidentialité d'abord : sauvegardes chiffrées en AES-256-GCM et verrouillage par code ou biométrie",
+      "Protéger les services payants : clés OpenAI et Brevo gardées côté serveur, quotas par installation et plafond global contre les abus",
+      "Fiabilité du stockage : données segmentées avec sommes de contrôle, pour ne jamais charger un état à moitié corrompu",
+    ],
+  },
+  {
     title: "MIMAP",
     slug: "mimap",
     description:

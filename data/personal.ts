@@ -30,7 +30,7 @@ export const personalInfo = {
   // Chiffres vérifiables, en nombres : le formatage se fait à l'affichage
   stats: {
     // Projets en ligne listés dans data/projects.ts (liveUrl)
-    projectsInProduction: 9,
+    projectsInProduction: 10,
     // Depuis la formation Sonatel Academy (février 2024)
     yearsOfPractice: 2,
     // Saraya Tech, Nixacom, Tekkil, AgriPont
