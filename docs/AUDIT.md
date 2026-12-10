@@ -730,3 +730,18 @@ Trois directions ont été maquettées (éditoriale, bento, éditoriale à grand
 **Lighthouse (build de production local, performance / accessibilité / bonnes pratiques / SEO)** : accueil mobile 93 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100 ; autres pages mobiles entre 90 et 93 en performance, 100 ailleurs ; CLS 0 partout. Le LCP mobile simulé (3,1 à 3,6 s) vient surtout de l'émulation réseau ; le LCP observé est d'environ 0,2 s.
 
 **Restent ouverts** : les mêmes éléments qui dépendent d'Ibrahima (domaine, Calendly, nouveaux témoignages, détails des petits projets, visuels de Gestion de Flotte et Dashboard Analytics, domaine Resend vérifié, analytics). Les témoignages sont des traductions signalées comme telles en anglais.
+
+### Dimbli, sécurité Next.js 16.4.6 et mise en ligne de la refonte : 10 décembre 2026
+
+| Point | Action | Vérification |
+|---|---|---|
+| Sécurité | Next.js et `eslint-config-next` 16.4.2 → **16.4.6** (dernier correctif de la branche 16.4), plage `~16.4.6` pour qu'un `npm install` ne passe pas en 16.5 sans décision. Corrige notamment GHSA-7qx7-33qx-rqx2 (contournement du rejet des SVG dans l'optimisation d'images), GHSA-f3mh-rxg3-f5g2 (cookies HttpOnly exposés sur le runtime Edge), GHSA-pc58-hwjq-p385 (injection de réponses entre clients) et plusieurs fuites de cache autour de `use cache`. La 16.4.2 refusait aussi de terminer `next build`, `next dev` et `next start` | Build de production de nouveau possible en local |
+| Outillage | `npm audit fix` sans `--force` (`cross-spawn` 7.1.2, critique ; `typescript-eslint` 8.75 ; `minimatch` corrigé) et ESLint 10.13 → 10.16. Les alertes de lint notées en phase 1 (« à revoir à la prochaine version de Next ») sont closes | `npm audit` : **0 vulnérabilité**, dépendances de développement comprises |
+| Configuration | `agentRules: false` : `next dev` ne crée plus de fichier `AGENTS.md` à la racine | `next dev` lancé, aucun fichier créé |
+| Dimbli | Nouveau projet (catégorie **FinTech**) : application mobile de budget et de tontines publiée sur Google Play, en français et en anglais, avec fonctionnalités, architecture, défis techniques et galerie de trois captures. Projets en production : 9 → 10 ; Dimbli rejoint les quatre projets mis en avant sur l'accueil, à la place d'Abu Maryam TV | Captures dans Chrome (étude de cas, visionneuse, filtre) ; sitemap de **36 URL** |
+| Études de cas | Trois champs optionnels sur les projets : `features` (section « Fonctionnalités »), `gallery` (captures au format téléphone, chacune ouvrant la visionneuse sur la bonne image) et `liveLabel` (texte du bouton, ex. « Voir sur Google Play ») | Les autres projets sont inchangés |
+| Mise en ligne | Correctif de sécurité (PR #18) et Dimbli (PR #19) d'abord livrés sur l'ancienne version, puis refonte et version anglaise (PR #11) fusionnées dans `main` en fast-forward, commits séparés conservés | Déploiement Vercel réussi ; pages FR et EN en 200, `/fr/...` en 308, URL inconnue en 404 ; aucune erreur JavaScript sur le site en ligne |
+
+**Vérifications** : types, lint, formatage, 21 tests unitaires, build de production et 19 tests de bout en bout au vert sur la version mise en ligne (`91c0a66`).
+
+**Restent ouverts** : les mêmes éléments qui dépendent d'Ibrahima (domaine, Calendly, nouveaux témoignages, détails des petits projets, visuels de Gestion de Flotte et Dashboard Analytics, domaine Resend vérifié, analytics). Le test de bout en bout de navigation du header depuis `/cv` a échoué une fois sur l'ancienne version puis réussi sur 5 passages consécutifs : à surveiller s'il échoue de nouveau.
