@@ -745,3 +745,17 @@ Trois directions ont été maquettées (éditoriale, bento, éditoriale à grand
 **Vérifications** : types, lint, formatage, 21 tests unitaires, build de production et 19 tests de bout en bout au vert sur la version mise en ligne (`91c0a66`).
 
 **Restent ouverts** : les mêmes éléments qui dépendent d'Ibrahima (domaine, Calendly, nouveaux témoignages, détails des petits projets, visuels de Gestion de Flotte et Dashboard Analytics, domaine Resend vérifié, analytics). Le test de bout en bout de navigation du header depuis `/cv` a échoué une fois sur l'ancienne version puis réussi sur 5 passages consécutifs : à surveiller s'il échoue de nouveau.
+
+### Next.js 16.5.1 et mises à jour des dépendances : 10 décembre 2026
+
+| Point | Action | Vérification |
+|---|---|---|
+| Next.js | `next` et `eslint-config-next` 16.4.6 → **16.5.1**, plage `~16.5.1` pour que la prochaine version mineure reste une décision. Les notes de la 16.5 ne touchent à rien de ce qu'utilise le site, et aucune faille connue ne concerne la 16.5.1. La PR Dependabot #20 (Next 16.5.0, ouverte sur l'ancienne version du site) est remplacée par la PR #23 | `npm audit` : **0 vulnérabilité** ; build de production sans avertissement |
+| Dépendances | Production : `lucide-react` 1.59 → 1.89, `resend` 6.34 → 6.43, `tailwind-merge` 3.7.0 → 3.7.3, `yet-another-react-lightbox` 3.32 → 3.33. Développement : Playwright 1.64 → 1.65, Prettier 3.9 → 3.10, Vitest 5.0 → 5.1, `@types/node` 22.20.8 ; Tailwind 4.3.5 et `@types/react` 19.3.3 dans leurs plages actuelles | Aucun fichier à reformater ; pages contact et Dimbli identiques à la production, pixel par pixel, après le saut de `lucide-react` |
+| Configuration | `experimental.agentUpgrade: false`. Ce réglage, actif par défaut depuis Next 16.5, réécrit `AGENTS.md` à chaque `next dev` malgré `agentRules: false` ; c'est aussi lui qui bloquait le build local sur la 16.4.2 vulnérable (jamais en CI ni sur Vercel) | `next dev` lancé, aucun fichier `AGENTS.md` créé |
+| CI | L'audit des dépendances de production passe de `--audit-level=high` à **`--audit-level=moderate`** : la veille de sécurité repose sur la CI et Dependabot plutôt que sur le blocage local de Next. Les failles de la 16.4.2 étaient toutes « moderate » : rejoué sur le fichier de verrouillage de cette version, le niveau « high » passait sans rien signaler, le niveau « moderate » échoue bien | Audit « moderate » au vert sur les dépendances actuelles |
+| Mise en ligne | PR #23 fusionnée dans `main` en fast-forward, trois commits séparés conservés ; branches fusionnées supprimées, il ne reste que `main` | Déploiement Vercel réussi ; pages FR et EN en 200, `/fr/...` en 308, URL inconnue en 404 ; aucune erreur JavaScript sur le site en ligne |
+
+**Vérifications** : types, lint, formatage, 21 tests unitaires, build de production et 19 tests de bout en bout au vert sur la version mise en ligne (`98ce1f9`).
+
+**Restent ouverts** : inchangés par rapport à l'entrée précédente.
