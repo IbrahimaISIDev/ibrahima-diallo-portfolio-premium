@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Github } from "@/components/shared/BrandIcons";
+import ProjectGallery from "@/components/projects/ProjectGallery";
 import LightboxImage from "@/components/shared/LightboxImage";
 import Reveal from "@/components/motion/Reveal";
 import Button from "@/components/ui/Button";
@@ -112,7 +113,7 @@ export default async function ProjectPage({ params }: Props) {
                 <div className="flex flex-wrap gap-3 lg:shrink-0">
                   {project.liveUrl && (
                     <Button href={project.liveUrl} variant="leaf" size="lg">
-                      {common.visitSite}
+                      {project.liveLabel ?? common.visitSite}
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </Button>
                   )}
@@ -183,6 +184,45 @@ export default async function ProjectPage({ params }: Props) {
             </aside>
 
             <div className="flex flex-col gap-3 sm:gap-4 lg:col-span-8">
+              {project.features && (
+                <Reveal>
+                  <Card className="flex flex-col gap-6 p-7 sm:p-9">
+                    <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
+                      {t.features}
+                    </h2>
+                    <ul className="flex flex-col">
+                      {project.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex gap-4 border-b border-line py-3.5 text-[15px] leading-relaxed text-ink-soft last:border-b-0 sm:text-base"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-2.5 h-1.5 w-1.5 flex-none rounded-full bg-gold"
+                          />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </Card>
+                </Reveal>
+              )}
+
+              {project.gallery && (
+                <Reveal>
+                  <Card className="flex flex-col gap-6 p-7 sm:p-9">
+                    <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
+                      {t.gallery}
+                    </h2>
+                    <ProjectGallery
+                      shots={project.gallery}
+                      title={project.title}
+                      zoomLabel={t.zoom}
+                    />
+                  </Card>
+                </Reveal>
+              )}
+
               {project.architecture && (
                 <Reveal>
                   <Card className="flex flex-col gap-6 p-7 sm:p-9">
@@ -249,16 +289,19 @@ export default async function ProjectPage({ params }: Props) {
                 </Reveal>
               )}
 
-              {!project.architecture && !project.challenges && !project.codeSnippet && (
-                <Card className="flex flex-col gap-3 p-7 sm:p-9">
-                  <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
-                    {t.impact}
-                  </h2>
-                  <p className="text-base leading-relaxed text-ink-soft sm:text-lg">
-                    {project.impact}
-                  </p>
-                </Card>
-              )}
+              {!project.features &&
+                !project.architecture &&
+                !project.challenges &&
+                !project.codeSnippet && (
+                  <Card className="flex flex-col gap-3 p-7 sm:p-9">
+                    <h2 className="font-display text-2xl font-bold tracking-[-0.03em] text-ink">
+                      {t.impact}
+                    </h2>
+                    <p className="text-base leading-relaxed text-ink-soft sm:text-lg">
+                      {project.impact}
+                    </p>
+                  </Card>
+                )}
 
               {cta("flex lg:hidden")}
             </div>

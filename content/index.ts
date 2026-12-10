@@ -56,6 +56,9 @@ function getProjects(locale: Locale) {
     description: project.description[locale],
     impact: project.impact[locale],
     categoryLabel: projectCategories[project.category][locale],
+    gallery: project.gallery?.map((shot) => ({ src: shot.src, alt: shot.alt[locale] })),
+    liveLabel: project.liveLabel?.[locale],
+    features: project.features?.map((item) => item[locale]),
     architecture: project.architecture?.map((item) => item[locale]),
     challenges: project.challenges?.map((item) => item[locale]),
   }));

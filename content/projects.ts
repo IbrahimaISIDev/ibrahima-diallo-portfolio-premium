@@ -21,11 +21,16 @@ export interface ProjectContent {
   title: Translatable;
   description: Localized<string>;
   image: string;
+  // Captures d'écran affichées sous l'image principale de l'étude de cas
+  gallery?: { src: string; alt: Localized<string> }[];
   tags: string[];
   category: ProjectCategory;
   liveUrl?: string;
+  // Libellé du lien en ligne quand ce n'est pas un site (ex. une fiche de store)
+  liveLabel?: Localized<string>;
   githubUrl?: string;
   impact: Localized<string>;
+  features?: Localized<string>[];
   architecture?: Localized<string>[];
   challenges?: Localized<string>[];
   codeSnippet?: string;
