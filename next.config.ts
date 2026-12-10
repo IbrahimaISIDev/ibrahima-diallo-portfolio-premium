@@ -48,6 +48,8 @@ const nextConfig: NextConfig = {
   },
   // N'annonce pas la technologie du serveur (en-tête X-Powered-By)
   poweredByHeader: false,
+  // next dev ne génère pas de fichier AGENTS.md d'instructions pour agents IA à la racine
+  agentRules: false,
   // Français à la racine, anglais sous /en : les URL françaises sont servies par app/[lang]
   // avec lang = "fr". En afterFiles, les fichiers statiques (images, CV, robots.txt…) passent
   // avant ; l'API et les icônes (non traduites) sont exclues. Les images de partage
