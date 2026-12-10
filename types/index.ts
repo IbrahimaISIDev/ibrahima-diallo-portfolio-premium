@@ -3,17 +3,28 @@ export interface NavItem {
   href: string;
 }
 
+// Capture d'écran d'une étude de cas
+export interface ProjectShot {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   title: string;
   slug: string;
   description: string;
   image: string;
+  // Captures affichées dans l'étude de cas, sous l'image principale
+  gallery?: ProjectShot[];
   video?: string;
   tags: string[];
   category: string;
   liveUrl?: string;
+  // Libellé du lien en ligne quand ce n'est pas un site (ex. une fiche de store)
+  liveLabel?: string;
   githubUrl?: string;
   impact: string;
+  features?: string[];
   architecture?: string[];
   challenges?: string[];
   codeSnippet?: string;

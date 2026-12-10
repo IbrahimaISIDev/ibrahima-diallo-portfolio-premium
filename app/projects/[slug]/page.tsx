@@ -5,6 +5,8 @@ import {
   ArrowLeft,
   ArrowRight,
   Cpu,
+  Images,
+  ListChecks,
   ShieldCheck,
   Code2,
   Rocket,
@@ -13,6 +15,7 @@ import {
 import { Github } from "@/components/shared/BrandIcons";
 import { projects, projectStatusLabels } from "@/data/projects";
 import LightboxImage from "@/components/shared/LightboxImage";
+import ProjectGallery from "@/components/shared/ProjectGallery";
 import { pageMetadata } from "@/lib/metadata";
 
 interface Props {
@@ -85,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
                 className="flex items-center gap-3 rounded-full bg-primary px-8 py-4 font-black text-white shadow-xl shadow-primary/30 hover:bg-primary-light transition-all text-sm"
               >
                 <Rocket size={18} />
-                Voir le site
+                {project.liveLabel ?? "Voir le site"}
               </a>
             )}
             {project.githubUrl && (
@@ -113,6 +116,49 @@ export default async function ProjectPage({ params }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 md:gap-24">
           {/* Main Column (Technical Story) */}
           <div className="lg:col-span-8 space-y-24">
+            {/* Fonctionnalités */}
+            {project.features && (
+              <section className="space-y-12">
+                <div className="flex items-center gap-6">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-secondary/10 text-secondary border border-secondary/20">
+                    <ListChecks size={24} />
+                  </div>
+                  <h2 className="font-display text-3xl font-black uppercase tracking-tight text-foreground">
+                    Fonctionnalités
+                  </h2>
+                </div>
+                <ul className="space-y-4">
+                  {project.features.map((feature) => (
+                    <li
+                      key={feature}
+                      className="flex gap-4 items-start border-b border-border/20 pb-4 text-lg text-muted font-medium leading-relaxed"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-3 h-2 w-2 flex-none rounded-full bg-secondary"
+                      />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {/* Captures d'écran */}
+            {project.gallery && (
+              <section className="space-y-12">
+                <div className="flex items-center gap-6">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary-text border border-primary/20">
+                    <Images size={24} />
+                  </div>
+                  <h2 className="font-display text-3xl font-black uppercase tracking-tight text-foreground">
+                    Captures d&apos;écran
+                  </h2>
+                </div>
+                <ProjectGallery shots={project.gallery} title={project.title} />
+              </section>
+            )}
+
             {/* Architecture Section */}
             {project.architecture && (
               <section className="space-y-12">
