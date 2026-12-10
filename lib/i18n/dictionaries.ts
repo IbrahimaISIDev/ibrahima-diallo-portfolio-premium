@@ -7,10 +7,10 @@ const fr = {
     siteName: "Ibrahima Sory Diallo — Portfolio",
     homeTitle: "Ibrahima Sory Diallo — Développeur Full-Stack | Dakar, Sénégal",
     homeDescription:
-      "Portfolio d'Ibrahima Sory Diallo, développeur Full-Stack à Dakar : NestJS, Next.js, Flutter, Spring Boot. 9 projets en production.",
+      "Portfolio d'Ibrahima Sory Diallo, développeur Full-Stack à Dakar : NestJS, Next.js, Flutter, Spring Boot. 10 projets en production.",
     projectsTitle: "Projets — Ibrahima Sory Diallo",
     projectsDescription:
-      "Les projets en production d'Ibrahima Sory Diallo : EdTech, AgriTech, santé, médias, e-commerce. Études de cas détaillées.",
+      "Les projets en production d'Ibrahima Sory Diallo : EdTech, AgriTech, FinTech, santé, médias, e-commerce. Études de cas détaillées.",
     aboutTitle: "À propos — Ibrahima Sory Diallo",
     aboutDescription:
       "Parcours, compétences et distinctions d'Ibrahima Sory Diallo, développeur Full-Stack basé à Dakar.",
@@ -224,10 +224,10 @@ const en: Dictionary = {
     siteName: "Ibrahima Sory Diallo — Portfolio",
     homeTitle: "Ibrahima Sory Diallo — Full-Stack Developer | Dakar, Senegal",
     homeDescription:
-      "Portfolio of Ibrahima Sory Diallo, full-stack developer in Dakar: NestJS, Next.js, Flutter, Spring Boot. 9 projects in production.",
+      "Portfolio of Ibrahima Sory Diallo, full-stack developer in Dakar: NestJS, Next.js, Flutter, Spring Boot. 10 projects in production.",
     projectsTitle: "Projects — Ibrahima Sory Diallo",
     projectsDescription:
-      "Production projects by Ibrahima Sory Diallo: EdTech, AgriTech, health, media, e-commerce. Detailed case studies.",
+      "Production projects by Ibrahima Sory Diallo: EdTech, AgriTech, FinTech, health, media, e-commerce. Detailed case studies.",
     aboutTitle: "About — Ibrahima Sory Diallo",
     aboutDescription:
       "Background, skills and awards of Ibrahima Sory Diallo, full-stack developer based in Dakar.",

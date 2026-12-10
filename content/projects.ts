@@ -5,6 +5,7 @@ import type { Translatable } from "./types";
 export const projectCategories = {
   edtech: { fr: "EdTech", en: "EdTech" },
   agritech: { fr: "AgriTech", en: "AgriTech" },
+  fintech: { fr: "FinTech", en: "FinTech" },
   health: { fr: "Santé", en: "Health" },
   media: { fr: "Média", en: "Media" },
   community: { fr: "Communauté", en: "Community" },
@@ -131,6 +132,116 @@ export const projects: ProjectContent[] = [
     ],
   },
   {
+    slug: "dimbli",
+    title: "Dimbli – Budget & Tontines",
+    featured: true,
+    description: {
+      fr: "Application mobile de gestion financière pensée pour le Sénégal : budget du jour, tontines, prêts entre proches et lecture des factures par IA, sans que les chiffres quittent le téléphone.",
+      en: "Personal finance mobile app built for Senegal: daily budget, tontines, loans between relatives and AI receipt reading, without the figures ever leaving the phone.",
+    },
+    image: "/images/projects/dimbli.webp",
+    gallery: [
+      {
+        src: "/images/projects/dimbli-tontine.webp",
+        alt: {
+          fr: "Écran de tontine : 8 membres, 25 000 CFA par mois, ordre de passage et tour en cours",
+          en: "Tontine screen: 8 members, 25,000 CFA a month, payout order and current round",
+        },
+      },
+      {
+        src: "/images/projects/dimbli-budget.webp",
+        alt: {
+          fr: "Écran de budget : revenus et dépenses du mois, répartition par catégorie et alerte de hausse",
+          en: "Budget screen: monthly income and spending, breakdown by category and an increase alert",
+        },
+      },
+      {
+        src: "/images/projects/dimbli-facture.webp",
+        alt: {
+          fr: "Lecture d'une facture : marchand, montant, date et catégorie remplis à partir d'une photo",
+          en: "Receipt reading: merchant, amount, date and category filled in from a photo",
+        },
+      },
+    ],
+    tags: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "Deno",
+      "OpenAI API",
+      "Brevo",
+      "GitHub Actions",
+      "EAS",
+    ],
+    category: "fintech",
+    liveUrl: "https://play.google.com/store/apps/details?id=com.dimbili.app",
+    liveLabel: { fr: "Voir sur Google Play", en: "Get it on Google Play" },
+    impact: {
+      fr: "Développeur mobile full-stack : application bilingue (français/anglais) publiée sur Google Play par Nixacom Corporation",
+      en: "Full-stack mobile developer: bilingual (French/English) app published on Google Play by Nixacom Corporation",
+    },
+    features: [
+      {
+        fr: "Budget du jour adapté au type de revenu : salarié, commerçant ou étudiant, avec Wave, Orange Money et les espèces",
+        en: "Daily budget adapted to the type of income: employee, trader or student, across Wave, Orange Money and cash",
+      },
+      {
+        fr: "Tontines : membres choisis dans les contacts, ordre de passage, cotisations et invitations par WhatsApp ou SMS",
+        en: "Tontines: members picked from contacts, payout order, contributions and invitations by WhatsApp or SMS",
+      },
+      {
+        fr: "Prêts entre proches avec rappels courtois",
+        en: "Loans between relatives with polite reminders",
+      },
+      {
+        fr: "Factures lues à partir d'une photo : montant, marchand et catégorie remplis par OCR sur le téléphone, ou par IA si l'utilisateur l'active",
+        en: "Receipts read from a photo: amount, merchant and category filled in by on-device OCR, or by AI if the user turns it on",
+      },
+      {
+        fr: "Objectifs d'épargne liés au calendrier sénégalais (Tabaski, Korité, rentrée), calculé jusqu'en 2040",
+        en: "Savings goals tied to the Senegalese calendar (Tabaski, Korité, back to school), computed up to 2040",
+      },
+      {
+        fr: "Invitations avec lien personnalisé et compteur de proches qui ont rejoint l'app",
+        en: "Invitations with a personal link and a counter of relatives who joined the app",
+      },
+    ],
+    architecture: [
+      {
+        fr: "Application React Native et Expo en TypeScript, buildée et publiée avec EAS",
+        en: "React Native and Expo app in TypeScript, built and released with EAS",
+      },
+      {
+        fr: "Architecture local-first : les données financières restent sur le téléphone, aucune n'est envoyée à un serveur",
+        en: "Local-first architecture: financial data stays on the phone and none of it is sent to a server",
+      },
+      {
+        fr: "Backend Supabase : 5 Edge Functions Deno et PostgreSQL protégé par Row Level Security",
+        en: "Supabase backend: 5 Deno Edge Functions and PostgreSQL protected by Row Level Security",
+      },
+      {
+        fr: "Intégration continue GitHub Actions : 171 tests automatisés et audit des dépendances à chaque modification",
+        en: "GitHub Actions CI: 171 automated tests and a dependency audit on every change",
+      },
+    ],
+    challenges: [
+      {
+        fr: "Confidentialité d'abord : sauvegardes chiffrées en AES-256-GCM et verrouillage par code ou biométrie",
+        en: "Privacy first: backups encrypted with AES-256-GCM and an app lock by PIN or biometrics",
+      },
+      {
+        fr: "Protéger les services payants : clés OpenAI et Brevo gardées côté serveur, quotas par installation et plafond global contre les abus",
+        en: "Protecting paid services: OpenAI and Brevo keys kept server-side, per-install quotas and a global cap against abuse",
+      },
+      {
+        fr: "Fiabilité du stockage : données segmentées avec sommes de contrôle, pour ne jamais charger un état à moitié corrompu",
+        en: "Reliable storage: data split into segments with checksums, so a half-corrupted state is never loaded",
+      },
+    ],
+  },
+  {
     slug: "mimap",
     title: "MIMAP",
     featured: true,
@@ -191,7 +302,6 @@ export const projects: ProjectContent[] = [
   {
     slug: "abou-maryam-tv",
     title: "Abu Maryam TV",
-    featured: true,
     description: {
       fr: "Plateforme éducative d'Oustaz Niang Mbaye : cours, conférences et khoutbas en wolof et en arabe, en direct chaque vendredi et à la demande.",
       en: "Educational platform of Oustaz Niang Mbaye: lessons, lectures and sermons in Wolof and Arabic, live every Friday and on demand.",
