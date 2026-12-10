@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
   },
   // N'annonce pas la technologie du serveur (en-tête X-Powered-By)
   poweredByHeader: false,
+  // next dev ne génère pas de fichier AGENTS.md d'instructions pour agents IA à la racine
+  agentRules: false,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
